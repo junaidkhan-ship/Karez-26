@@ -4,9 +4,10 @@ on:
   push:
     branches: ["main"]
     paths:
-      - "personal-portfolio/**"
-      - ".github/workflows/deploy.yml"
       - "index.html"
+      - "style.css"
+      - "script.js"
+      - ".github/workflows/deploy.yml"
   workflow_dispatch:
 
 permissions:
@@ -29,10 +30,14 @@ jobs:
         uses: actions/checkout@v4
       - name: Configure Pages
         uses: actions/configure-pages@v5
+      - name: Prepare website
+        run: |
+          mkdir -p _site
+          cp index.html style.css script.js _site/
       - name: Upload portfolio
         uses: actions/upload-pages-artifact@v3
         with:
-          path: personal-portfolio
+          path: _site
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
